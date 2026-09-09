@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-lab-950 text-slate-200 antialiased;
+    /* Trama sutil de "papel de laboratorio" */
+    background-image:
+      radial-gradient(circle at 15% -10%, rgba(34, 211, 238, 0.08), transparent 45%),
+      radial-gradient(circle at 85% 0%, rgba(129, 140, 248, 0.07), transparent 40%);
+    background-attachment: fixed;
+  }
+
+  /* Foco visible y consistente en toda la app (accesibilidad) */
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-lab-950;
+  }
+
+  ::selection {
+    @apply bg-accent/30 text-white;
+  }
+
+  /* Respeta a quien pidió menos animación en su sistema */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Enlace "saltar al contenido" para navegación por teclado */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50
+           focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-lab-950;
+  }
+
+  .formula {
+    @apply font-mono tracking-tight;
+  }
+}
+
+/* Impresión: pensada para el Modo Profesor, que la profesora puede llevarse
+   en papel. Se saca la navegación y se pasa a tinta oscura sobre blanco. */
+@media print {
+  aside,
+  nav,
+  .skip-link,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  dt,
+  dd,
+  p,
+  li,
+  span {
+    color: #0f172a !important;
+  }
+
+  [class*='bg-lab'],
+  [class*='bg-accent'] {
+    background: #fff !important;
+  }
+
+  [class*='border'] {
+    border-color: #cbd5e1 !important;
+  }
+
+  section,
+  article {
+    break-inside: avoid;
+  }
+}
